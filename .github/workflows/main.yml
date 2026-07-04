@@ -1,0 +1,25 @@
+name: CI PIPELINE 
+
+on:
+  push: 
+     branches:[main]
+
+jobs:
+ build:
+   runs-on:ubuntu-latest
+
+step:
+
+  - name: Checkout code 
+    use: action/checkout@v5
+
+  - name : Set up Node.js
+    uses: action/setup-node@v3 
+    with:
+    node-version : 16 
+
+  - name: Install dependencies 
+    run: npm install 
+
+  - name: run tests 
+    run: npm test 
